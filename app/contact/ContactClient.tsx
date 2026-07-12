@@ -1,23 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { Metadata } from "next";
+import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Button } from "@/components/Button";
-import Link from "next/link";
-import { Mail, Phone, MapPin, Check, ChevronRight, Send } from "@phosphor-icons/react";
-
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Edama — bespoke joinery and interior fit-out in Muscat, Oman. Workshop visits welcome by appointment.",
-  openGraph: {
-    title: "Contact | Edama",
-    description: "Start a project with Edama. Bespoke joinery from Muscat, Oman.",
-    images: ["/og-contact.jpg"],
-  },
-};
+import { Mailbox, Phone, MapPin, Check, CaretRight, PaperPlane, Clock } from "@phosphor-icons/react";
 
 const contactInfo = {
   address: "Al Khuwair, Muscat, Oman",
@@ -26,39 +14,7 @@ const contactInfo = {
   hours: "Sat–Thu: 8:00–17:00",
 };
 
-export default function ContactPage() {
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    projectType: "",
-    budget: "",
-    timeline: "",
-    message: "",
-  });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormState({ ...formState, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("submitting");
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setStatus("success");
-    setFormState({
-      name: "",
-      email: "",
-      phone: "",
-      projectType: "",
-      budget: "",
-      timeline: "",
-      message: "",
-    });
-  };
-
+export default function ContactClient() {
   return (
     <>
       <Navigation />
@@ -88,7 +44,7 @@ export default function ContactPage() {
               {/* Form */}
               <div>
                 <ScrollReveal>
-                  <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+                  <form className="space-y-6" noValidate>
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="input-group">
                         <label htmlFor="name" className="label">Full Name *</label>
@@ -97,11 +53,8 @@ export default function ContactPage() {
                           id="name"
                           name="name"
                           className="input"
-                          value={formState.name}
-                          onChange={handleChange}
                           required
                           autoComplete="name"
-                          disabled={status === "submitting"}
                         />
                       </div>
                       <div className="input-group">
@@ -111,11 +64,8 @@ export default function ContactPage() {
                           id="email"
                           name="email"
                           className="input"
-                          value={formState.email}
-                          onChange={handleChange}
                           required
                           autoComplete="email"
-                          disabled={status === "submitting"}
                         />
                       </div>
                       <div className="input-group">
@@ -125,10 +75,7 @@ export default function ContactPage() {
                           id="phone"
                           name="phone"
                           className="input"
-                          value={formState.phone}
-                          onChange={handleChange}
                           autoComplete="tel"
-                          disabled={status === "submitting"}
                         />
                       </div>
                       <div className="input-group">
@@ -137,10 +84,7 @@ export default function ContactPage() {
                           id="projectType"
                           name="projectType"
                           className="input"
-                          value={formState.projectType}
-                          onChange={handleChange}
                           required
-                          disabled={status === "submitting"}
                         >
                           <option value="">Select project type</option>
                           <option value="kitchen">Custom Kitchen</option>
@@ -158,9 +102,6 @@ export default function ContactPage() {
                           id="budget"
                           name="budget"
                           className="input"
-                          value={formState.budget}
-                          onChange={handleChange}
-                          disabled={status === "submitting"}
                         >
                           <option value="">Select budget range (OMR)</option>
                           <option value="under-10k">Under 10,000</option>
@@ -177,9 +118,6 @@ export default function ContactPage() {
                           id="timeline"
                           name="timeline"
                           className="input"
-                          value={formState.timeline}
-                          onChange={handleChange}
-                          disabled={status === "submitting"}
                         >
                           <option value="">Select timeline</option>
                           <option value="asap">ASAP</option>
@@ -197,34 +135,15 @@ export default function ContactPage() {
                         id="message"
                         name="message"
                         className="input textarea"
-                        value={formState.message}
-                        onChange={handleChange}
                         required
                         rows={6}
                         placeholder="Tell us about your vision, the space, any specific requirements, inspiration images you have, etc."
-                        disabled={status === "submitting"}
                       />
                     </div>
 
-                    {status === "success" && (
-                      <div className="p-4 bg-sage-50 border border-sage-200 rounded-lg flex items-center gap-3 text-sage-700" role="alert">
-                        <Check size={20} weight="bold" />
-                        <div>
-                          <p className="font-medium">Message sent successfully</p>
-                          <p className="text-sm">We'll be in touch within 24 hours.</p>
-                        </div>
-                      </div>
-                    )}
-
-                    {status === "error" && (
-                      <div className="p-4 bg-clay-50 border border-clay-200 rounded-lg flex items-center gap-3 text-clay-700" role="alert">
-                        <p>Something went wrong. Please try again or email us directly at hello@edama.om</p>
-                      </div>
-                    )}
-
-                    <Button type="submit" className="w-full md:w-auto" isLoading={status === "submitting"}>
-                      <Send size={18} weight="bold" />
-                      {status === "submitting" ? "Sending..." : "Send Enquiry"}
+                    <Button type="submit" className="w-full md:w-auto">
+                      <PaperPlane size={18} weight="bold" />
+                      Send Enquiry
                     </Button>
                   </form>
                 </ScrollReveal>
@@ -262,7 +181,7 @@ export default function ContactPage() {
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-accent-light flex items-center justify-center">
-                          <Mail size={24} weight="bold" className="text-accent" />
+                          <Mailbox size={24} weight="bold" className="text-accent" />
                         </div>
                         <div>
                           <h3 className="font-medium text-fg mb-1">Email</h3>
@@ -271,7 +190,7 @@ export default function ContactPage() {
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-accent-light flex items-center justify-center">
-                          <ChevronRight size={24} weight="bold" className="text-accent" />
+                          <Clock size={24} weight="bold" className="text-accent" />
                         </div>
                         <div>
                           <h3 className="font-medium text-fg mb-1">Hours</h3>
@@ -328,7 +247,7 @@ export default function ContactPage() {
                       className="btn-outline"
                     >
                       Open in Google Maps
-                      <ChevronRight size={18} weight="bold" />
+                      <CaretRight size={18} weight="bold" />
                     </Link>
                   </div>
                 </div>
@@ -354,7 +273,7 @@ export default function ContactPage() {
                     Call Us
                   </a>
                   <a href={`mailto:${contactInfo.email}`} className="btn-secondary">
-                    <Mail size={18} weight="bold" />
+                    <Mailbox size={18} weight="bold" />
                     Email Us
                   </a>
                 </div>

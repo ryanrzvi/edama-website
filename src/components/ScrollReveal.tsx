@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -20,16 +20,17 @@ export default function ScrollReveal({
   once = true,
 }: ScrollRevealProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const [ref, setRef] = useState<HTMLElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!ref) return;
+    const element = ref.current;
+    if (!element) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setTimeout(() => setIsVisible(true), delay);
-          if (once) observer.unobserve(ref);
+          if (once) observer.unobserve(element);
         } else if (!once) {
           setIsVisible(false);
         }
@@ -37,13 +38,13 @@ export default function ScrollReveal({
       { threshold, rootMargin }
     );
 
-    observer.observe(ref);
+    observer.observe(element);
     return () => observer.disconnect();
-  }, [ref, delay, threshold, rootMargin, once]);
+  }, [delay, threshold, rootMargin, once]);
 
   return (
     <div
-      ref={setRef}
+      ref={ref}
       className={`${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"} transition-all duration-700 ease-out ${className}`}
     >
       {children}

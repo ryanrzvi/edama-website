@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronDown } from "@phosphor-icons/react";
+import { List, X, CaretDown } from "@phosphor-icons/react";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -103,7 +103,7 @@ export default function Navigation() {
             aria-controls="mobile-menu"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           >
-            {isMobileMenuOpen ? <X size={24} weight="bold" /> : <Menu size={24} weight="bold" />}
+            {isMobileMenuOpen ? <X size={24} weight="bold" /> : <List size={24} weight="bold" />}
           </button>
         </div>
 

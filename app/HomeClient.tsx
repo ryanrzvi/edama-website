@@ -1,24 +1,15 @@
-import { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Button } from "@/components/Button";
-import { ArrowRight, Check, ChevronRight } from "@phosphor-icons/react";
-import { services, craftStats } from "@/data/site";
+import { ArrowRight, Check, CaretRight } from "@phosphor-icons/react";
+import { services, craftStats, processSteps } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Edama — Bespoke Joinery & Interior Fit-Out, Muscat",
-  description: "Edama crafts bespoke kitchens, bedroom joinery, TV feature walls, and full interior execution from Muscat, Oman. CNC-cut MDF/MR-MDF precision meets artisanal finishing.",
-  openGraph: {
-    title: "Edama — Bespoke Joinery & Interior Fit-Out, Muscat",
-    description: "Edama crafts bespoke kitchens, bedroom joinery, TV feature walls, and full interior execution from Muscat, Oman.",
-    images: ["/og-default.jpg"],
-  },
-};
-
-export default function HomePage() {
+export default function HomeClient() {
   return (
     <>
       <Navigation />
@@ -96,7 +87,7 @@ export default function HomePage() {
                   <article className="card p-6 md:p-8 h-full group">
                     <div className="mb-6">
                       <div className="w-12 h-12 rounded-lg bg-accent-light flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-colors duration-300">
-                        <ChevronRight size={24} weight="bold" className="text-accent group-hover:text-white transition-colors" />
+                        <CaretRight size={24} weight="bold" className="text-accent group-hover:text-white transition-colors" />
                       </div>
                       <h3 className="font-display font-semibold text-xl tracking-tight text-fg mb-2">{service.title}</h3>
                       <p className="text-fg-muted leading-relaxed">{service.shortDescription}</p>
@@ -154,7 +145,7 @@ export default function HomePage() {
                       <div className="relative aspect-[4/3] overflow-hidden">
                         <div className="absolute inset-0 bg-gradient-to-br from-accent-light/50 to-sage-100/50" />
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <ChevronRight size={48} weight="bold" className="text-accent/30 group-hover:text-accent/50 transition-colors" />
+                          <CaretRight size={48} weight="bold" className="text-accent/30 group-hover:text-accent/50 transition-colors" />
                         </div>
                       </div>
                       <div className="p-6">

@@ -1,23 +1,15 @@
-import { Metadata } from "next";
+"use client";
+
+import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import { Button } from "@/components/Button";
 import Image from "next/image";
-import { Check, ChevronRight, Award, Users, Factory, Leaf } from "@phosphor-icons/react";
+import { Check, CaretRight, Trophy, Users, Factory, Leaf } from "@phosphor-icons/react";
 import { craftStats, processSteps, materials } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "About & Craft",
-  description: "Discover Edama's story — 15+ years of bespoke joinery craftsmanship in Muscat. Our workshop, our materials, our process, and the people behind every project.",
-  openGraph: {
-    title: "About & Craft | Edama",
-    description: "Discover Edama's story — 15+ years of bespoke joinery craftsmanship in Muscat.",
-    images: ["/og-about.jpg"],
-  },
-};
-
-export default function AboutPage() {
+export default function AboutClient() {
   return (
     <>
       <Navigation />
@@ -96,7 +88,7 @@ export default function AboutPage() {
                         </p>
                         <Button variant="outline" className="w-auto">
                           Virtual Tour
-                          <ChevronRight size={18} weight="bold" />
+                          <CaretRight size={18} weight="bold" />
                         </Button>
                       </div>
                     </div>
@@ -192,7 +184,7 @@ export default function AboutPage() {
 
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { icon: Award, title: "Single-Point Accountability", desc: "Design, engineering, production, and installation — all under one roof. No finger-pointing." },
+                { icon: Trophy, title: "Single-Point Accountability", desc: "Design, engineering, production, and installation — all under one roof. No finger-pointing." },
                 { icon: Users, title: "Craftsmen, Not Contractors", desc: "Our team of twelve are employees, not subcontractors. They build careers here, not just projects." },
                 { icon: Leaf, title: "Material Responsibility", desc: "FSC-certified veneers, low-VOC finishes, waste segregation, and offcut donation to local makers." },
               ].map((value, i) => (
@@ -221,9 +213,10 @@ export default function AboutPage() {
                 <p className="text-lg text-warm-gray-300 leading-relaxed mb-10">
                   We welcome clients and architects for workshop visits by appointment. See the machines, touch the materials, meet the makers.
                 </p>
-                <Button variant="primary" className="bg-cream-50 text-warm-gray-900 hover:bg-cream-100" asChild>
-                  <a href="/contact">Book a Visit</a>
-                </Button>
+                <Link href="/contact" className="btn-primary bg-cream-50 text-warm-gray-900 hover:bg-cream-100">
+                  Book a Visit
+                  <CaretRight size={18} weight="bold" />
+                </Link>
               </div>
             </ScrollReveal>
           </div>

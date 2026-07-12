@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter, ArrowRight } from "@phosphor-icons/react";
+import { Mailbox, Phone, MapPin, InstagramLogo, LinkedinLogo, TwitterLogo, ArrowRight } from "@phosphor-icons/react";
 
 const footerNavigation = {
   company: [
@@ -15,9 +15,9 @@ const footerNavigation = {
     { name: "Full Interior Execution", href: "/services#full-interior" },
   ],
   connect: [
-    { name: "Instagram", href: "https://instagram.com/edama", icon: Instagram, external: true },
-    { name: "LinkedIn", href: "https://linkedin.com/company/edama", icon: Linkedin, external: true },
-    { name: "Twitter", href: "https://twitter.com/edama", icon: Twitter, external: true },
+    { name: "Instagram", href: "https://instagram.com/edama", icon: InstagramLogo, external: true },
+    { name: "LinkedIn", href: "https://linkedin.com/company/edama", icon: LinkedinLogo, external: true },
+    { name: "Twitter", href: "https://twitter.com/edama", icon: TwitterLogo, external: true },
   ],
 };
 
@@ -125,7 +125,7 @@ export default function Footer() {
                 <a href={`tel:${contactInfo.phone}`} className="hover:text-fg transition-colors">{contactInfo.phone}</a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail size={20} weight="bold" className="flex-shrink-0 text-fg-subtle" aria-hidden="true" />
+                <Mailbox size={20} weight="bold" className="flex-shrink-0 text-fg-subtle" aria-hidden="true" />
                 <a href={`mailto:${contactInfo.email}`} className="hover:text-fg transition-colors">{contactInfo.email}</a>
               </li>
             </ul>
